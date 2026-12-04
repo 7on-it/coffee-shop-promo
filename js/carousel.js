@@ -27,9 +27,19 @@
                 const card = document.createElement('div');
                 card.className = 'carousel__card';
 
-                const emoji = document.createElement('div');
-                emoji.className = 'carousel__emoji';
-                emoji.textContent = drink.emoji;
+                const image = document.createElement('div');
+                image.className = 'carousel__image';
+                
+                const img = document.createElement('img');
+                img.src = drink.image;
+                img.alt = drink.name;
+                img.loading = 'lazy';
+                
+                img.addEventListener('error', () => {
+                    image.textContent = drink.emoji;
+                }, { once: true });
+                
+                image.appendChild(img);
 
                 const name = document.createElement('div');
                 name.className = 'carousel__name';
@@ -39,7 +49,7 @@
                 price.className = 'carousel__price';
                 price.textContent = window.formatPrice(drink.price);
 
-                card.append(emoji, name, price);
+                card.append(image, name, price);
                 track.appendChild(card);
             });
 
