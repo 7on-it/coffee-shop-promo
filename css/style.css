@@ -2,13 +2,26 @@
 :root {
     --brown: #4a2c1a;
     --brown-light: #6f4a2e;
+    --brown-dark: #2b1d14;
+
     --cream: #f7f1e8;
     --cream-dark: #e8ddcb;
+    --cream-light: #fcf9f4;
+
     --accent: #c8863c;
+    --accent-dark: #a8641f;
+
     --text: #2b1d14;
+    --text-muted: #786657;
     --white: #ffffff;
+
     --shadow: 0 8px 24px rgba(74, 44, 26, 0.12);
+    --shadow-hover: 0 14px 32px rgba(74, 44, 26, 0.2);
+
     --radius: 16px;
+    --radius-small: 12px;
+
+    --transition: 0.25s ease;
 }
 
 /* ===== СБРОС ===== */
