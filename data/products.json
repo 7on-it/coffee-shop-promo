@@ -86,7 +86,7 @@
       "category": "coffee",
       "price": 200,
       "emoji": "🧊",
-      "image": "ice-coffee.jpg",
+      "image": "assets/images/ice-coffee.jpg",
       "featured": true,
       "showInMenu": true
     }
