@@ -75,6 +75,7 @@ html {
 }
 
 /* ===== ШАПКА ===== */
+
 .header {
     position: sticky;
     top: 0;
@@ -83,33 +84,64 @@ html {
     align-items: center;
     justify-content: space-between;
     padding: 16px 32px;
-    background: rgba(247, 241, 232, 0.92);
-    backdrop-filter: blur(8px);
-    box-shadow: var(--shadow);
+    background: rgba(252, 249, 244, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(74, 44, 26, 0.08);
+    border-bottom: 1px solid rgba(74, 44, 26, 0.08);
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 23px;
+    font-weight: 800;
     color: var(--brown);
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
+    transition: color var(--transition);
 }
 
-.nav { display: flex; gap: 24px; }
+.logo:hover {
+    color: var(--accent-dark);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
 
 .nav__link {
-    font-weight: 500;
+    position: relative;
+    font-weight: 600;
+    font-size: 15px;
     color: var(--brown-light);
-    padding-bottom: 4px;
-    border-bottom: 2px solid transparent;
-    transition: color 0.3s, border-color 0.3s;
+    padding: 8px 0;
+    transition: color var(--transition);
 }
 
-.nav__link:hover { color: var(--accent); }
+.nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition);
+}
+
+.nav__link:hover {
+    color: var(--brown);
+}
+
+.nav__link:hover::after,
+.nav__link--active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
 
 .nav__link--active {
     color: var(--brown);
-    border-bottom-color: var(--accent);
 }
 
 /* ===== HERO ===== */
