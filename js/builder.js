@@ -1,14 +1,108 @@
 /* ===== builder.js — конструктор напитка + форма заказа ===== */
 
-(function initBuilder() {
+(async function initBuilder() {
     const builder = document.querySelector('.builder');
     if (!builder) return;
+
+    const optionsEl = document.getElementById('builderOptions');
 
     // Ссылки на элементы превью
     const cupEl = document.getElementById('builderCup');
     const nameEl = document.getElementById('builderName');
     const compEl = document.getElementById('builderComposition');
     const priceEl = document.getElementById('builderPrice');
+
+    if (!optionsEl || !cupEl || !nameEl || !compEl || !priceEl) return;
+
+    // Загружаем ингредиенты из JSON
+    let data;
+
+    try {
+        const response = await fetch('data/ingredients.json');
+
+        if (!response.ok) {
+            throw new Error(`Ошибка загрузки: ${response.status}`);
+        }
+
+        data = await response.json();
+    } catch (error) {
+        console.error('Ошибка загрузки ингредиентов:', error);
+        optionsEl.textContent = 'Не удалось загрузить ингредиенты. Попробуйте обновить страницу.';
+        return;
+    }
+
+    // Создаём группы и кнопки выбора
+    function createPickerGroup(group) {
+        const section = document.createElement('div');
+        section.className = 'option-group';
+
+        const title = document.createElement('h3');
+        title.className = 'option-group__title';
+        title.textContent = group.title;
+
+        if (group.subtitle) {
+            const subtitle = document.createElement('small');
+            subtitle.textContent = ` (${group.subtitle})`;
+            title.appendChild(subtitle);
+        }
+
+        const picker = document.createElement('div');
+        picker.className = 'picker';
+        picker.dataset.group = group.id;
+
+        if (group.multi) {
+            picker.dataset.multi = 'true';
+        }
+
+        group.options.forEach((option) => {
+            const button = document.createElement('button');
+            button.className = 'picker__item';
+            button.type = 'button';
+            button.dataset.id = option.id;
+            button.dataset.price = option.price;
+            button.dataset.label = option.label;
+
+            if (option.emoji) button.dataset.emoji = option.emoji;
+            if (option.mult !== undefined) button.dataset.mult = option.mult;
+
+            if (option.default) {
+                button.classList.add('picker__item--active');
+            }
+
+            if (option.emoji) {
+                const emoji = document.createElement('span');
+                emoji.className = 'picker__emoji';
+                emoji.textContent = option.emoji;
+                button.appendChild(emoji);
+            }
+
+            const label = document.createElement('span');
+            label.className = 'picker__label';
+            label.textContent = option.label;
+            button.appendChild(label);
+
+            if (group.id !== 'size') {
+                const price = document.createElement('span');
+                price.className = 'picker__price';
+                price.textContent = option.price === 0
+                    ? '0 ₽'
+                    : `+${option.price} ₽`;
+
+                button.appendChild(price);
+            }
+
+            picker.appendChild(button);
+        });
+
+        section.append(title, picker);
+        return section;
+    }
+
+    optionsEl.replaceChildren();
+
+    data.groups.forEach((group) => {
+        optionsEl.appendChild(createPickerGroup(group));
+    });
 
     // Состояние выбора
     const state = {
@@ -24,11 +118,10 @@
     // Инициализируем активные элементы по умолчанию
     pickers.forEach((picker) => {
         const group = picker.dataset.group;
-        picker.querySelectorAll('.picker__item').forEach((item) => {
-            if (item.classList.contains('picker__item--active')) {
-                if (group === 'toppings') state.toppings.push(item);
-                else state[group] = item;
-            }
+
+        picker.querySelectorAll('.picker__item--active').forEach((item) => {
+            if (group === 'toppings') state.toppings.push(item);
+            else state[group] = item;
         });
     });
 
@@ -37,7 +130,6 @@
         let total = 0;
         const parts = [];
 
-        // Основа: цена + название
         if (state.base) {
             total += Number(state.base.dataset.price) || 0;
             nameEl.textContent = state.base.dataset.label;
@@ -45,33 +137,32 @@
             parts.push(state.base.dataset.label);
         }
 
-        // Размер: доп. цена (mult можно тоже использовать, но для наглядности — фикс)
         if (state.size) {
             total += Number(state.size.dataset.price) || 0;
             parts.push(state.size.dataset.label);
         }
 
-        // Молоко
         if (state.milk) {
             total += Number(state.milk.dataset.price) || 0;
             parts.push(state.milk.dataset.label.toLowerCase());
         }
 
-        // Топпинги
         if (state.toppings.length) {
             state.toppings.forEach((top) => {
                 total += Number(top.dataset.price) || 0;
             });
-            parts.push('+ ' + state.toppings.map((t) => t.dataset.label.toLowerCase()).join(', '));
+
+            parts.push('+ ' + state.toppings
+                .map((t) => t.dataset.label.toLowerCase())
+                .join(', '));
         }
 
-        // Вывод
         compEl.textContent = parts.join(' · ');
         priceEl.textContent = total + ' ₽';
 
-        // Анимации-вспышки
         priceEl.classList.add('is-flash');
         cupEl.classList.add('is-bump');
+
         setTimeout(() => {
             priceEl.classList.remove('is-flash');
             cupEl.classList.remove('is-bump');
@@ -90,16 +181,17 @@
             if (!item) return;
 
             if (isMulti) {
-                // Мультивыбор — переключаем
                 item.classList.toggle('picker__item--active');
+
                 const index = state.toppings.indexOf(item);
+
                 if (index === -1) state.toppings.push(item);
                 else state.toppings.splice(index, 1);
             } else {
-                // Одиночный — снимаем активность со всех
-                picker.querySelectorAll('.picker__item').forEach((el) =>
-                    el.classList.remove('picker__item--active')
-                );
+                picker.querySelectorAll('.picker__item').forEach((el) => {
+                    el.classList.remove('picker__item--active');
+                });
+
                 item.classList.add('picker__item--active');
                 state[group] = item;
             }
@@ -108,12 +200,11 @@
         });
     });
 
-    // Клавиатурная навигация внутри пикера (стрелки ←/→/↑/↓, Enter/Space)
+    // Клавиатурная навигация внутри пикера
     pickers.forEach((picker) => {
         picker.addEventListener('keydown', (e) => {
             const items = Array.from(picker.querySelectorAll('.picker__item'));
-            const current = document.activeElement;
-            const index = items.indexOf(current);
+            const index = items.indexOf(document.activeElement);
 
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
                 e.preventDefault();
