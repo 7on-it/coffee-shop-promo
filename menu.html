@@ -28,80 +28,43 @@
     <!-- АККОРДЕОН -->
     <section class="section">
         <div class="accordion" id="accordion">
-
+    
             <div class="accordion__item">
                 <button class="accordion__header" type="button">
                     <span>☕ Кофе</span>
                     <span class="accordion__icon">+</span>
                 </button>
                 <div class="accordion__body">
-                    <div class="menu-grid">
-                        <div class="menu-card" data-img="espresso" data-name="Эспрессо">
-                            <div class="menu-card__img">☕</div>
-                            <h3>Эспрессо</h3>
-                            <p>120 ₽</p>
-                        </div>
-                        <div class="menu-card" data-img="latte" data-name="Латте">
-                            <div class="menu-card__img">🥛</div>
-                            <h3>Латте</h3>
-                            <p>190 ₽</p>
-                        </div>
-                        <div class="menu-card" data-img="cappuccino" data-name="Капучино">
-                            <div class="menu-card__img">🧋</div>
-                            <h3>Капучино</h3>
-                            <p>180 ₽</p>
-                        </div>
-                        <div class="menu-card" data-img="mocha" data-name="Мокко">
-                            <div class="menu-card__img">🍫</div>
-                            <h3>Мокко</h3>
-                            <p>210 ₽</p>
-                        </div>
+                    <div class="menu-grid" data-category="coffee">
+                        <p>Загружаем напитки...</p>
                     </div>
                 </div>
             </div>
-
+    
             <div class="accordion__item">
                 <button class="accordion__header" type="button">
                     <span>🍵 Чай и матча</span>
                     <span class="accordion__icon">+</span>
                 </button>
                 <div class="accordion__body">
-                    <div class="menu-grid">
-                        <div class="menu-card" data-img="matcha" data-name="Матча-латте">
-                            <div class="menu-card__img">🍵</div>
-                            <h3>Матча-латте</h3>
-                            <p>220 ₽</p>
-                        </div>
-                        <div class="menu-card" data-img="green-tea" data-name="Зелёный чай">
-                            <div class="menu-card__img">🌿</div>
-                            <h3>Зелёный чай</h3>
-                            <p>150 ₽</p>
-                        </div>
+                    <div class="menu-grid" data-category="tea">
+                        <p>Загружаем напитки...</p>
                     </div>
                 </div>
             </div>
-
+    
             <div class="accordion__item">
                 <button class="accordion__header" type="button">
                     <span>🍰 Десерты</span>
                     <span class="accordion__icon">+</span>
                 </button>
                 <div class="accordion__body">
-                    <div class="menu-grid">
-                        <div class="menu-card" data-img="cheesecake" data-name="Чизкейк">
-                            <div class="menu-card__img">🍰</div>
-                            <h3>Чизкейк</h3>
-                            <p>250 ₽</p>
-                        </div>
-                        <div class="menu-card" data-img="croissant" data-name="Круассан">
-                            <div class="menu-card__img">🥐</div>
-                            <h3>Круассан</h3>
-                            <p>140 ₽</p>
-                        </div>
+                    <div class="menu-grid" data-category="desserts">
+                        <p>Загружаем напитки...</p>
                     </div>
                 </div>
             </div>
-
+    
         </div>
     </section>
 
@@ -110,7 +73,7 @@
         <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
         <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Предыдущее">&#10094;</button>
         <div class="lightbox__content">
-            <div class="lightbox__img" id="lightboxImg">☕</div>
+            <img class="lightbox__img" id="lightboxImg" alt="" decoding="async">   
             <p class="lightbox__caption" id="lightboxCaption">Эспрессо</p>
         </div>
         <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Следующее">&#10095;</button>
@@ -124,6 +87,7 @@
     <!-- СКРИПТЫ -->
     <script src="js/main.js"></script>
     <script src="js/accordion.js"></script>
+    <script src="js/menu.js"></script>
     <script src="js/lightbox.js"></script>
 </body>
 </html>
