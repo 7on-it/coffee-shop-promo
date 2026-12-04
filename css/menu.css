@@ -140,7 +140,15 @@
 
 .lightbox.is-open .lightbox__content { transform: scale(1); }
 
-.lightbox__img { font-size: 120px; margin-bottom: 16px; }
+.lightbox__img {
+    display: block;
+    width: min(70vw, 650px);
+    height: min(65vh, 480px);
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    background: var(--cream-dark);
+}
 .lightbox__caption { font-size: 20px; font-weight: 600; color: var(--brown); }
 
 .lightbox__close,
