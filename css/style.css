@@ -152,16 +152,26 @@ html {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--brown) 0%, #2b1d14 100%);
+    background: var(--brown-dark);
 }
 
 .hero__bg {
     position: absolute;
     inset: -50px;
-    background: radial-gradient(circle at 30% 40%, rgba(200, 134, 60, 0.4), transparent 60%),
-                radial-gradient(circle at 70% 60%, rgba(111, 74, 46, 0.5), transparent 50%);
+    background-image: url('../assets/images/hero-coffee.webp');
+    background-size: cover;
+    background-position: center 55%;
+    background-repeat: no-repeat;
     will-change: transform;
     transition: transform 0.1s ease-out;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(30, 20, 13, 0.48);
 }
 
 .hero__content {
