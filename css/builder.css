@@ -48,17 +48,24 @@
 }
 
 .builder__price.is-flash {
-    transform: scale(1.12);
-    color: var(--accent);
+    transform: scale(1.15);
+    color: var(--accent-dark);
 }
 
 /* Группы опций */
 .builder__options { display: flex; flex-direction: column; gap: 28px; }
 
+.option-group {
+    background: var(--cream-light);
+    border: 1px solid rgba(74, 44, 26, 0.08);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
 .option-group__title {
-    font-size: 18px;
+    font-size: 19px;
     color: var(--brown);
-    margin-bottom: 12px;
+    margin-bottom: 18px;
 }
 
 .option-group__title small { font-weight: 400; color: var(--brown-light); font-size: 13px; }
@@ -208,7 +215,7 @@
     min-height: 16px;
 }
 
-/* Адаптив */
+/* Адаптивность */
 @media (max-width: 760px) {
     .builder { grid-template-columns: 1fr; }
     .builder__preview { position: static; }
