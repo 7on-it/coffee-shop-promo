@@ -1,3 +1,4 @@
+
 /* ===== lightbox.js — просмотр фото блюд ===== */
 
 (function initLightbox() {
@@ -10,60 +11,104 @@
     const prevBtn = document.getElementById('lightboxPrev');
     const nextBtn = document.getElementById('lightboxNext');
 
-    // Собираем все карточки меню как "слайды"
-    const cards = Array.from(document.querySelectorAll('.menu-card'));
-    if (!cards.length) return;
+    if (!imgEl || !captionEl || !closeBtn || !prevBtn || !nextBtn) return;
 
     let currentIndex = 0;
+    let previousFocus = null;
 
-    function render(index) {
-        const card = cards[index];
-        if (!card) return;
-        imgEl.textContent = card.querySelector('.menu-card__img').textContent;
-        captionEl.textContent = card.dataset.name || '';
-        currentIndex = index;
+    // Получаем актуальный список карточек
+    function getCards() {
+        return Array.from(document.querySelectorAll('.menu-card'));
     }
 
-    function open(index) {
+    // Показываем выбранную карточку
+    function render(index) {
+        const cards = getCards();
+
+        if (!cards.length) return;
+
+        currentIndex = (index + cards.length) % cards.length;
+
+        const card = cards[currentIndex];
+        const image = card.querySelector('.menu-card__img');
+
+        imgEl.textContent = image ? image.textContent : '';
+        captionEl.textContent = card.dataset.name || '';
+    }
+
+    // Открываем просмотр
+    function open(card) {
+        const cards = getCards();
+        const index = cards.indexOf(card);
+
+        if (index === -1) return;
+
+        previousFocus = card;
         render(index);
+
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
         closeBtn.focus();
     }
 
+    // Закрываем просмотр
     function close() {
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
+
+        if (previousFocus) {
+            previousFocus.focus();
+            previousFocus = null;
+        }
     }
 
+    // Следующая карточка
     function next() {
-        render((currentIndex + 1) % cards.length);
+        render(currentIndex + 1);
     }
 
+    // Предыдущая карточка
     function prev() {
-        render((currentIndex - 1 + cards.length) % cards.length);
+        render(currentIndex - 1);
     }
 
-    // Открытие по клику на карточку
-    cards.forEach((card, i) => {
-        card.addEventListener('click', () => open(i));
+    // Открытие карточки мышью
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.menu-card');
+
+        if (card) open(card);
     });
 
-    // Кнопки
+    // Открытие карточки клавиатурой
+    document.addEventListener('keydown', (e) => {
+        const card = e.target.closest('.menu-card');
+
+        if (card && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            open(card);
+            return;
+        }
+
+        if (!lightbox.classList.contains('is-open')) return;
+
+        if (e.key === 'Escape') {
+            close();
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            next();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prev();
+        }
+    });
+
+    // Кнопки управления
     closeBtn.addEventListener('click', close);
     nextBtn.addEventListener('click', next);
     prevBtn.addEventListener('click', prev);
 
-    // Клик по оверлею (вне контента) закрывает
+    // Клик по затемнённому фону закрывает просмотр
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) close();
-    });
-
-    // Клавиатура
-    document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('is-open')) return;
-        if (e.key === 'Escape') close();
-        else if (e.key === 'ArrowRight') next();
-        else if (e.key === 'ArrowLeft') prev();
     });
 })();
