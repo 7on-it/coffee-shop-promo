@@ -12,9 +12,10 @@
 .builder__preview {
     position: sticky;
     top: 100px;
-    background: var(--white);
+    background: var(--cream-light);
+    border: 1px solid rgba(74, 44, 26, 0.08);
     border-radius: var(--radius);
-    padding: 32px 24px;
+    padding: 36px 24px;
     text-align: center;
     box-shadow: var(--shadow);
 }
@@ -39,14 +40,17 @@
 }
 
 .builder__price {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 20px;
-    transition: color 0.25s, transform 0.25s;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 24px;
+    transition: color var(--transition), transform var(--transition);
 }
 
-.builder__price.is-flash { transform: scale(1.12); color: #a8641f; }
+.builder__price.is-flash {
+    transform: scale(1.12);
+    color: var(--accent);
+}
 
 /* Группы опций */
 .builder__options { display: flex; flex-direction: column; gap: 28px; }
@@ -70,22 +74,37 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 14px 10px;
+    justify-content: center;
+    gap: 7px;
+    min-height: 112px;
+    padding: 16px 10px;
     background: var(--white);
-    border: 2px solid transparent;
-    border-radius: 12px;
+    border: 2px solid rgba(74, 44, 26, 0.08);
+    border-radius: var(--radius-small);
     cursor: pointer;
     font-family: inherit;
     box-shadow: var(--shadow);
-    transition: border-color 0.25s, transform 0.2s, background 0.25s;
+    transition:
+        border-color var(--transition),
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
 }
 
-.picker__item:hover { transform: translateY(-3px); background: var(--cream); }
+.picker__item:hover {
+    transform: translateY(-3px);
+    background: var(--cream-light);
+    box-shadow: var(--shadow-hover);
+}
 
 .picker__item--active {
     border-color: var(--accent);
-    background: var(--cream);
+    background: var(--cream-light);
+    box-shadow: 0 6px 20px rgba(200, 134, 60, 0.18);
+}
+
+.picker__item--active .picker__label {
+    color: var(--accent-dark);
 }
 
 .picker__emoji { font-size: 28px; }
