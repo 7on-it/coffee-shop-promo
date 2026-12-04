@@ -19,19 +19,28 @@
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `Открыть: ${product.name}`);
-
+    
         const image = document.createElement('div');
         image.className = 'menu-card__img';
-        image.textContent = product.emoji;
-
+    
+        const img = document.createElement('img');
+        img.src = product.image;
+        img.alt = product.name;
+        img.loading = 'lazy';
+    
+        img.addEventListener('error', () => {
+            image.textContent = product.emoji;
+        }, { once: true });
+    
+        image.appendChild(img);
+    
         const title = document.createElement('h3');
         title.textContent = product.name;
-
+    
         const price = document.createElement('p');
         price.textContent = formatPrice(product.price);
-
+    
         card.append(image, title, price);
-
         return card;
     }
 
