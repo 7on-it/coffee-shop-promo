@@ -221,14 +221,21 @@ html {
     transform: translateY(-1px) scale(0.98);
 }
 /* ===== СЕКЦИИ ===== */
-.section { padding: 64px 32px; }
-.section--alt { background: var(--cream-dark); }
+
+.section {
+    padding: 72px 32px;
+}
+
+.section--alt {
+    background: var(--cream-dark);
+}
 
 .section__title {
-    font-size: clamp(24px, 4vw, 36px);
+    font-size: clamp(26px, 4vw, 38px);
     color: var(--brown);
-    margin-bottom: 32px;
+    margin-bottom: 36px;
     text-align: center;
+    letter-spacing: -0.5px;
 }
 
 /* ===== КАРУСЕЛЬ ===== */
