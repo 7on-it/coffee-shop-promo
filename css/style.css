@@ -248,6 +248,23 @@ html {
     letter-spacing: -0.5px;
 }
 
+/* ===== ЗАГОЛОВКИ ВНУТРЕННИХ СТРАНИЦ ===== */
+.page-head {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 64px 32px;
+}
+
+.page-head__title {
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 8px;
+}
+
+.page-head__subtitle {
+    opacity: 0.85;
+}
+
 /* ===== КАРУСЕЛЬ ===== */
 .carousel {
     position: relative;
