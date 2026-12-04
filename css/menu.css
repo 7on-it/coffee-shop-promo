@@ -56,10 +56,12 @@
 .accordion__body {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease;
+    transition: max-height 0.45s ease;
 }
 
-.accordion__item.is-open .accordion__body { max-height: 800px; }
+.accordion__item.is-open .accordion__body {
+    max-height: 2000px;
+}
 
 /* ===== СЕТКА МЕНЮ ===== */
 .menu-grid {
