@@ -24,15 +24,21 @@
     // Показываем выбранную карточку
     function render(index) {
         const cards = getCards();
-
         if (!cards.length) return;
-
+    
         currentIndex = (index + cards.length) % cards.length;
-
+    
         const card = cards[currentIndex];
-        const image = card.querySelector('.menu-card__img');
-
-        imgEl.textContent = image ? image.textContent : '';
+        const image = card.querySelector('.menu-card__img img');
+    
+        if (image) {
+            imgEl.src = image.src;
+            imgEl.alt = card.dataset.name || 'Фотография напитка';
+        } else {
+            imgEl.removeAttribute('src');
+            imgEl.alt = '';
+        }
+    
         captionEl.textContent = card.dataset.name || '';
     }
 
