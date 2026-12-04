@@ -86,9 +86,9 @@
       "category": "coffee",
       "price": 200,
       "emoji": "🧊",
-      "image": "pariwat-pannium-rzX8bOle9xs-unsplash.jpg",
+      "image": "ice-coffee.jpg",
       "featured": true,
-      "showInMenu": false
+      "showInMenu": true
     }
   ]
 }
