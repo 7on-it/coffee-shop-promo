@@ -158,7 +158,7 @@ html {
 .hero__bg {
     position: absolute;
     inset: -50px;
-    background-image: url('../assets/images/hero-coffee.webp');
+    background-image: url('../assets/images/hero-coffee.jpg');
     background-size: cover;
     background-position: center 55%;
     background-repeat: no-repeat;
