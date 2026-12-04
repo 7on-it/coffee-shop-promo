@@ -274,16 +274,19 @@ html {
 .carousel__card {
     flex: 0 0 260px;
     background: var(--white);
+    border: 1px solid rgba(74, 44, 26, 0.07);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
     text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
 .carousel__card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 14px 32px rgba(74, 44, 26, 0.2);
+    box-shadow: var(--shadow-hover);
 }
 
 .carousel__image {
