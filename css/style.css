@@ -250,10 +250,13 @@ html {
 
 /* ===== ЗАГОЛОВКИ ВНУТРЕННИХ СТРАНИЦ ===== */
 .page-head {
-    background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+    position: relative;
+    background:
+        linear-gradient(rgba(35, 23, 15, 0.58), rgba(35, 23, 15, 0.58)),
+        url('../assets/images/hero-coffee.jpg') center 55% / cover no-repeat;
     color: var(--white);
     text-align: center;
-    padding: 64px 32px;
+    padding: 72px 32px;
 }
 
 .page-head__title {
@@ -262,7 +265,7 @@ html {
 }
 
 .page-head__subtitle {
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
 /* ===== КАРУСЕЛЬ ===== */
