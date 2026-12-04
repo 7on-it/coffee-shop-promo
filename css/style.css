@@ -356,3 +356,100 @@ html {
     padding: 24px;
     font-size: 14px;
 }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+@media (max-width: 760px) {
+    .header {
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .nav__link {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 52px 20px;
+    }
+
+    .page-head {
+        padding: 52px 20px;
+    }
+
+    .carousel {
+        gap: 10px;
+    }
+
+    .carousel__track {
+        gap: 14px;
+    }
+
+    .carousel__card {
+        flex-basis: 230px;
+    }
+
+    .carousel__btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .nav__link {
+        font-size: 13px;
+    }
+
+    .section {
+        padding: 40px 16px;
+    }
+
+    .page-head {
+        padding: 44px 16px;
+    }
+
+    .carousel__card {
+        flex-basis: 210px;
+        padding: 16px;
+    }
+
+    .carousel__image {
+        height: 140px;
+    }
+
+    .carousel__btn {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        padding: 12px 26px;
+        font-size: 15px;
+    }
+}
