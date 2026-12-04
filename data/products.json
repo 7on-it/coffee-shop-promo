@@ -1,1 +1,85 @@
-
+{
+  "products": [
+    {
+      "id": "espresso",
+      "name": "Эспрессо",
+      "category": "coffee",
+      "price": 120,
+      "emoji": "☕",
+      "featured": true,
+      "showInMenu": true
+    },
+    {
+      "id": "latte",
+      "name": "Латте",
+      "category": "coffee",
+      "price": 190,
+      "emoji": "🥛",
+      "featured": true,
+      "showInMenu": true
+    },
+    {
+      "id": "cappuccino",
+      "name": "Капучино",
+      "category": "coffee",
+      "price": 180,
+      "emoji": "🧋",
+      "featured": true,
+      "showInMenu": true
+    },
+    {
+      "id": "mocha",
+      "name": "Мокко",
+      "category": "coffee",
+      "price": 210,
+      "emoji": "🍫",
+      "featured": true,
+      "showInMenu": true
+    },
+    {
+      "id": "matcha",
+      "name": "Матча-латте",
+      "category": "tea",
+      "price": 220,
+      "emoji": "🍵",
+      "featured": true,
+      "showInMenu": true
+    },
+    {
+      "id": "green-tea",
+      "name": "Зелёный чай",
+      "category": "tea",
+      "price": 150,
+      "emoji": "🌿",
+      "featured": false,
+      "showInMenu": true
+    },
+    {
+      "id": "cheesecake",
+      "name": "Чизкейк",
+      "category": "desserts",
+      "price": 250,
+      "emoji": "🍰",
+      "featured": false,
+      "showInMenu": true
+    },
+    {
+      "id": "croissant",
+      "name": "Круассан",
+      "category": "desserts",
+      "price": 140,
+      "emoji": "🥐",
+      "featured": false,
+      "showInMenu": true
+    },
+    {
+      "id": "iced-coffee",
+      "name": "Айс-кофе",
+      "category": "coffee",
+      "price": 200,
+      "emoji": "🧊",
+      "featured": true,
+      "showInMenu": false
+    }
+  ]
+}
